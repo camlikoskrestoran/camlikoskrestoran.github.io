@@ -66,3 +66,51 @@
     });
   }
 })();
+
+// Çerez onayı ve ölçüm (Google Analytics, Google Ads, Meta Pixel): yalnızca "Kabul et" denirse yüklenir
+(function () {
+  var KEY = "ck-onay";
+  function load() {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-PKY26M7MS9";
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", "G-PKY26M7MS9");
+    window.gtag("config", "AW-17478593810");
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", "1689319098932543");
+    window.fbq("track", "PageView");
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      if (a.href.indexOf("wa.me") > -1) { window.gtag("event", "whatsapp_tiklama"); window.fbq("track", "Contact"); }
+      else if (a.href.indexOf("tel:") === 0) { window.gtag("event", "telefon_tiklama"); window.fbq("track", "Contact"); }
+    });
+  }
+  var v = null;
+  try { v = localStorage.getItem(KEY); } catch (e) {}
+  if (v === "evet") { load(); return; }
+  if (v === "hayir") return;
+  var b = document.createElement("div");
+  b.className = "cerez";
+  b.setAttribute("role", "region");
+  b.setAttribute("aria-label", "Çerez tercihi");
+  b.innerHTML = '<p>Ziyaretleri ölçmek ve reklamlarımızı iyileştirmek için çerez kullanıyoruz. <a href="/gizlilik/">Ayrıntılar</a></p>' +
+    '<div><button type="button" class="btn btn-gold" data-c="evet">Kabul et</button>' +
+    '<button type="button" class="btn cerez-no" data-c="hayir">Reddet</button></div>';
+  document.body.appendChild(b);
+  b.addEventListener("click", function (e) {
+    var c = e.target.getAttribute && e.target.getAttribute("data-c");
+    if (!c) return;
+    try { localStorage.setItem(KEY, c); } catch (x) {}
+    b.remove();
+    if (c === "evet") load();
+  });
+})();
